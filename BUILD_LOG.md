@@ -18,3 +18,20 @@
 - Verify every official pricing URL and benchmark source for `PRICING_SOURCES.md` and `MODEL_TIERS.md`.
 - Build the workload input UI with `localStorage` persistence and the plain-English LLM intake API route (with schema validation, manual fallback, and daily spend cap).
 - Reach out to 3 developers/founders who pay for LLM APIs to schedule short 10-minute interviews for `CUSTOMER_CONVERSATIONS.md`.
+
+## Day 2 — 2026-12-19 (Intake API, Fallback Parser & Workload UI)
+
+### Built
+- Added `src/lib/intakeFallback.ts` — deterministic local plain-English parser with `inferredFields` tracking and Zod validation (`validateIntakePayload`).
+- Added `src/app/api/intake/route.ts` (`POST /api/intake`) — supports Gemini (`x-goog-api-key`) and OpenAI (`Authorization: Bearer`) when keys exist in `.env.local`, includes an in-memory daily usage cap (`50` calls / `$0.50` default), and falls back safely to the local parser when no key is set or upstream output fails validation.
+- Added `src/components/PromptBillApp.tsx` and updated `src/app/page.tsx` — plain-English intake box with presets, editable workload cards, `Inferred` amber badges that clear on edit, `localStorage` persistence, live 4-card KPI summary, and waterfall totals strip connected to `costEngine.ts`.
+
+### Bugs Caught & Fixed During Browser Testing
+- Removed `export const dynamic = "force-dynamic"` and `export const runtime = "nodejs"` from `src/app/api/intake/route.ts` because Next.js `cacheComponents` rejects both route segment config exports.
+- Fixed `buildLabel()` regex in `src/lib/intakeFallback.ts` that was stripping leading digits from labels (e.g., `80k` → `k`).
+- Updated `detectRequestsPerMonth()` regex in `src/lib/intakeFallback.ts` to handle words between volume and unit (e.g., `80k internal docs RAG QA requests/month` and `60k meeting notes summaries/month`).
+
+### Verification & Notes
+- Verified locally on `http://localhost:3000`: fallback mode parsed both preset lines (`80,000` and `60,000` req/mo; `$1,040` current spend → `$31.12` optimized → `$24.89` with Meterline, saving `$1,015/mo`).
+- Live Gemini/OpenAI intake calls are not tested yet because `.env.local` has no API key configured; only local fallback mode was exercised.
+- Real community pain-point discovery started on `r/developersIndia` (reply posted on cost-comparison thread); source links to be logged in `CUSTOMER_CONVERSATIONS.md` on Day 3.
