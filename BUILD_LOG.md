@@ -56,3 +56,20 @@
 - Paste the exact `r/developersIndia` post and comment URL into `CUSTOMER_CONVERSATIONS.md` (and note any follow-up reply if received).
 - Verify the 18 model rates in `PRICING_SOURCES.md` against the 6 official provider pages and update `src/lib/models.ts` if any rate changed.
 - Live Gemini/OpenAI `/api/intake` call remains untested while `.env.local` has no API key configured.
+
+
+## Day 4 — 2026-12-20 (Final Documentation & Pricing Audit)
+
+### Completed (Docs-Only)
+- Updated `CUSTOMER_CONVERSATIONS.md` with the exact `r/developersIndia` post URL (`https://www.reddit.com/r/developersIndia/comments/1ymtmdq/cant_afford_claude_best_cheap_ai_setup_for_a/`) and Reddit share link (`https://www.reddit.com/r/developersIndia/s/C2V6dNLoBi`, HTTP 301 resolves to comment `19u8trum0am2o`; comment author not independently verified in-session). No new replies as of 2026-12-20.
+- Performed a read-only HTTP audit of all 6 official provider pricing pages (plus current docs pages where pricing URLs redirected) and recorded results in `PRICING_SOURCES.md` without modifying `src/lib/models.ts`:
+  - `0` verified matches
+  - `4` mismatches found: `mistral-large` (`mistral.ai/pricing/` FAQ reports `$0.50` in / `$1.50` out per 1M and caching up to 90%) and `deepseek-r1` / `deepseek-chat` / `deepseek-chat-offpeak` (`deepseek-reasoner` and `deepseek-chat` are absent on `api-docs.deepseek.com/quick_start/pricing/`, replaced by `deepseek-flash` and `deepseek-v4-pro` with peak/off-peak pricing)
+  - `14` unverified / manual check needed across OpenAI, Anthropic, Google, Mistral (`mistral-small`, `ministral-8b`), and Groq due to redirects, omitted/superseded legacy model IDs, `Contact Sales` listings, or static HTML missing rate tables
+- Updated `README.md` to remove the pending Reddit URL caveat and reflect the 2026-12-20 `PRICING_SOURCES.md` audit results. Confirmed `public/screenshots/` does not exist yet, so no screenshot embeds were added.
+
+### Still Pending / Manual Follow-Up
+- Decide whether to refresh `src/lib/models.ts` (plus unit tests and the README worked example) to current provider model IDs and rates.
+- Complete manual pricing checks in authenticated/JS-rendered provider consoles for the 14 unverified rows and cross-check `MODEL_TIERS.md` heuristic scores.
+- Add captured screenshots under `public/screenshots/` if visual embeds are desired in `README.md`.
+- Test live Gemini/OpenAI `POST /api/intake` with `.env.local` configured.

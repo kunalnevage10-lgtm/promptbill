@@ -1,40 +1,41 @@
 # PromptBill — Pricing Sources & Assumptions
 
-All catalog rates below mirror `src/lib/models.ts` (USD per 1M tokens) and serve as our initial baseline snapshot.
+All catalog rates below mirror `src/lib/models.ts` (USD per 1M tokens) and serve as our baseline snapshot (`2026-12-18`). **No values in `src/lib/models.ts` were modified during the 2026-12-20 read-only audit.**
 
-**Last updated:** 2026-12-18
-**Verification note:** Live provider pages have not yet been audited against this snapshot. Before final submission, each provider page should be opened and confirmed (update `Status` to `Verified YYYY-MM-DD` and note any changed or retired models).
+**Baseline snapshot:** 2026-12-18
+**Audit Date:** 2026-12-20 (read-only HTTP fetch against official provider pricing pages and docs)
+**Audit summary:** `0` verified matches, `4` mismatches found (`mistral-large`, `deepseek-r1`, `deepseek-chat`, `deepseek-chat-offpeak`), and `14` unverified / needing manual check (redirected, omitted/superseded model IDs, `Contact Sales`, or static HTML missing rate tables).
 
-## Official Provider Pages
-- **OpenAI:** https://openai.com/api/pricing/
-- **Anthropic:** https://www.anthropic.com/pricing
-- **Google Gemini:** https://ai.google.dev/gemini-api/docs/pricing
-- **Mistral:** https://mistral.ai/pricing/
-- **DeepSeek:** https://api-docs.deepseek.com/quick_start/pricing
-- **Groq:** https://groq.com/pricing/
+## Official Provider Pages (Audit Notes, 2026-12-20)
+- **OpenAI:** https://openai.com/api/pricing/ (redirects to `https://openai.com/business/pricing/`, no API token table; checked `https://developers.openai.com/api/docs/pricing` — HTTP 200, standard inference rate rows for `gpt-4o`, `gpt-4.1-mini`, `gpt-4o-mini` not visible in static HTML; `gpt-4.1-mini-2025-04-14` fine-tuning table appears marked **Deprecated**)
+- **Anthropic:** https://www.anthropic.com/pricing (redirects to `https://claude.com/pricing`; checked `https://platform.claude.com/docs/en/about-claude/pricing` — HTTP 200, lists Claude 4 / 4.5 / 4.6 / 5 / 5.5 series only; confirms 50% Batch API discount and 1.25× 5-min cache write pricing generally, but does not list Claude 3 / 3.5 models)
+- **Google Gemini:** https://ai.google.dev/gemini-api/docs/pricing (redirects to `https://aistudio.google.com/docs/pricing` — HTTP 200 markdown; lists Gemini 3.x / 4.x and `2.5 Flash-Lite` / TTS / Native Audio / Image [deprecated]; confirms 50% Batch API discount globally, but standard `gemini-2.5-pro`, `gemini-2.5-flash`, and `gemini-2.0-flash-lite` text pricing rows are absent)
+- **Mistral:** https://mistral.ai/pricing/ (HTTP 200; FAQ explicitly states Mistral Large is `$0.50` in / `$1.50` out per 1M, 50% batch discount, and up to 90% cached input discount; no per-token dollar table shown in static HTML for Mistral Small or Ministral 8B)
+- **DeepSeek:** https://api-docs.deepseek.com/quick_start/pricing (HTTP 200; `deepseek-chat` and `deepseek-reasoner` are no longer listed — replaced by `deepseek-flash` [`DeepSeek-V4.1-Flash-1214`] and `deepseek-v4-pro` [`DeepSeek-V4-Pro-0813`] with peak and off-peak pricing)
+- **Groq:** https://groq.com/pricing/ (redirects to `https://groq.com/` homepage; checked `https://console.groq.com/docs/models` & `https://console.groq.com/docs/batch` — HTTP 200; `llama-3.1-8b-instant` and `llama-3.3-70b-versatile` listed as Enterprise / `Contact Sales`, `Llama 4 Scout` not found in fetched HTML, and 50% Batch API discount [24h–7d window] confirmed)
 
 ## Model Pricing Catalog (18 Models)
 
-| Provider | Model ID | Display Name | Tier | Input ($/1M) | Output ($/1M) | Cache Read ($/1M) | Cache Write Mult. | Batch Discount | Status |
-|---|---|---|---|---:|---:|---:|---:|---:|---|
-| OpenAI | `gpt-4o` | GPT-4o | flagship | $2.50 | $10.00 | $1.25 | 1.0× | 50% | Pending live check |
-| OpenAI | `gpt-4.1-mini` | GPT-4.1 Mini | mid | $0.40 | $1.60 | $0.10 | 1.0× | 50% | Pending live check |
-| OpenAI | `gpt-4o-mini` | GPT-4o Mini | small | $0.15 | $0.60 | $0.075 | 1.0× | 50% | Pending live check |
-| Anthropic | `claude-3-5-sonnet` | Claude 3.5 Sonnet | flagship | $3.00 | $15.00 | $0.30 | 1.25× | 50% | Pending live check |
-| Anthropic | `claude-3-5-haiku` | Claude 3.5 Haiku | mid | $0.80 | $4.00 | $0.08 | 1.25× | 50% | Pending live check |
-| Anthropic | `claude-3-haiku` | Claude 3 Haiku | small | $0.25 | $1.25 | $0.03 | 1.25× | 50% | Pending live check |
-| Google | `gemini-2.5-pro` | Gemini 2.5 Pro | flagship | $1.25 | $10.00 | $0.3125 | 1.0× | 50% | Pending live check |
-| Google | `gemini-2.5-flash` | Gemini 2.5 Flash | mid | $0.15 | $0.60 | $0.0375 | 1.0× | 50% | Pending live check |
-| Google | `gemini-2.0-flash-lite` | Gemini 2.0 Flash-Lite | small | $0.075 | $0.30 | N/A | 1.0× | 50% | Pending live check |
-| Mistral | `mistral-large` | Mistral Large | flagship | $2.00 | $6.00 | N/A | 1.0× | 50% | Pending live check |
-| Mistral | `mistral-small` | Mistral Small | mid | $0.10 | $0.30 | N/A | 1.0× | 50% | Pending live check |
-| Mistral | `ministral-8b` | Ministral 8B | small | $0.10 | $0.10 | N/A | 1.0× | 50% | Pending live check |
-| DeepSeek | `deepseek-r1` | DeepSeek Reasoner (R1) | flagship | $0.55 | $2.19 | $0.14 | 1.0× | 0% | Pending live check |
-| DeepSeek | `deepseek-chat` | DeepSeek Chat (V3) | mid | $0.27 | $1.10 | $0.07 | 1.0× | 0% | Pending live check |
-| DeepSeek | `deepseek-chat-offpeak` | DeepSeek V3 (Off-Peak) | small | $0.135 | $0.55 | $0.035 | 1.0× | 0% | Pending live check |
-| Groq (Llama) | `llama-3.3-70b-groq` | Llama 3.3 70B (Groq) | flagship | $0.59 | $0.79 | N/A | 1.0× | 50% | Pending live check |
-| Groq (Llama) | `llama-4-scout-groq` | Llama 4 Scout 17B (Groq) | mid | $0.11 | $0.34 | N/A | 1.0× | 50% | Pending live check |
-| Groq (Llama) | `llama-3.1-8b-groq` | Llama 3.1 8B Instant (Groq) | small | $0.05 | $0.08 | N/A | 1.0× | 50% | Pending live check |
+| Provider | Model ID | Display Name | Tier | Input ($/1M) | Output ($/1M) | Cache Read ($/1M) | Cache Write Mult. | Batch Discount | Audit Date: 2026-12-20 Status | Audit Note |
+|---|---|---|---|---:|---:|---:|---:|---:|---|---|
+| OpenAI | `gpt-4o` | GPT-4o | flagship | $2.50 | $10.00 | $1.25 | 1.0× | 50% | Unverified — manual check needed | `openai.com/api/pricing/` redirects to business page; standard rate row not present in fetched HTML of `developers.openai.com/api/docs/pricing` (only web-search billing mention). |
+| OpenAI | `gpt-4.1-mini` | GPT-4.1 Mini | mid | $0.40 | $1.60 | $0.10 | 1.0× | 50% | Unverified — manual check needed | Only `gpt-4.1-mini-2025-04-14` fine-tuning table shown in fetched HTML (marked Deprecated: Input `$0.80` / Output `$3.20` / Cached `$0.20` standard; `$0.40` / `$1.60` / `$0.10` batch). Standard inference row not visible. |
+| OpenAI | `gpt-4o-mini` | GPT-4o Mini | small | $0.15 | $0.60 | $0.075 | 1.0× | 50% | Unverified — manual check needed | Standard inference rate table not visible in fetched HTML of `developers.openai.com/api/docs/pricing` (only web-search billing mention in visible text). |
+| Anthropic | `claude-3-5-sonnet` | Claude 3.5 Sonnet | flagship | $3.00 | $15.00 | $0.30 | 1.25× | 50% | Unverified — manual check needed | Absent from `claude.com/pricing` and `platform.claude.com/docs/en/about-claude/pricing` (lists Claude 4+ / 5.5 series only; 50% batch and 1.25× 5-min cache write rules confirmed generally). |
+| Anthropic | `claude-3-5-haiku` | Claude 3.5 Haiku | mid | $0.80 | $4.00 | $0.08 | 1.25× | 50% | Unverified — manual check needed | Absent from `claude.com/pricing` and `platform.claude.com/docs/en/about-claude/pricing` (earliest Haiku listed is Haiku 4.5 / 5.5). |
+| Anthropic | `claude-3-haiku` | Claude 3 Haiku | small | $0.25 | $1.25 | $0.03 | 1.25× | 50% | Unverified — manual check needed | Absent from `claude.com/pricing` and `platform.claude.com/docs/en/about-claude/pricing`. |
+| Google | `gemini-2.5-pro` | Gemini 2.5 Pro | flagship | $1.25 | $10.00 | $0.3125 | 1.0× | 50% | Unverified — manual check needed | `aistudio.google.com/docs/pricing` lists `Gemini 2.5 Pro Preview TTS` only; standard text rate row is absent from headings (50% Batch API discount confirmed globally). |
+| Google | `gemini-2.5-flash` | Gemini 2.5 Flash | mid | $0.15 | $0.60 | $0.0375 | 1.0× | 50% | Unverified — manual check needed | Standard `gemini-2.5-flash` text rate row absent from headings on `aistudio.google.com/docs/pricing` (only Flash-Lite, Native Audio, deprecated Image, and TTS appear). |
+| Google | `gemini-2.0-flash-lite` | Gemini 2.0 Flash-Lite | small | $0.075 | $0.30 | N/A | 1.0× | 50% | Unverified — manual check needed | `0` occurrences on `aistudio.google.com/docs/pricing`; superseded by `gemini-2.5-flash-lite` / `3.1` / `3.5` Flash-Lite. |
+| Mistral | `mistral-large` | Mistral Large | flagship | $2.00 | $6.00 | N/A | 1.0× | 50% | Mismatch found (see note; models.ts unchanged) | `mistral.ai/pricing/` FAQ states Mistral Large is `$0.50` in / `$1.50` out per 1M (vs `$2.00` / `$6.00` snapshot), 50% batch discount, and up to 90% cached input discount (vs `cacheReadPer1M: null`). |
+| Mistral | `mistral-small` | Mistral Small | mid | $0.10 | $0.30 | N/A | 1.0× | 50% | Unverified — manual check needed | Referenced on `mistral.ai/pricing/` FAQ (50% batch and up to 90% caching noted generally), but no per-1M dollar rate shown in static HTML. |
+| Mistral | `ministral-8b` | Ministral 8B | small | $0.10 | $0.10 | N/A | 1.0× | 50% | Unverified — manual check needed | Not listed in fetched HTML of `mistral.ai/pricing/`. |
+| DeepSeek | `deepseek-r1` | DeepSeek Reasoner (R1) | flagship | $0.55 | $2.19 | $0.14 | 1.0× | 0% | Mismatch found (see note; models.ts unchanged) | `deepseek-reasoner` is absent on `api-docs.deepseek.com/quick_start/pricing/`. Current pro model `deepseek-v4-pro` (`DeepSeek-V4-Pro-0813`) is `$0.66` miss / `$0.022` hit / `$1.98` out off-peak; `$1.32` / `$0.044` / `$3.96` peak. |
+| DeepSeek | `deepseek-chat` | DeepSeek Chat (V3) | mid | $0.27 | $1.10 | $0.07 | 1.0× | 0% | Mismatch found (see note; models.ts unchanged) | `deepseek-chat` is absent on `api-docs.deepseek.com/quick_start/pricing/`. Current fast model `deepseek-flash` (`DeepSeek-V4.1-Flash-1214`) is `$0.15` miss / `$0.003` hit / `$0.60` out off-peak; `$0.30` / `$0.006` / `$1.20` peak. |
+| DeepSeek | `deepseek-chat-offpeak` | DeepSeek V3 (Off-Peak) | small | $0.135 | $0.55 | $0.035 | 1.0× | 0% | Mismatch found (see note; models.ts unchanged) | Off-peak snapshot (`$0.135` / `$0.55` / `$0.035` hit) does not match live `deepseek-flash` off-peak (`$0.15` miss / `$0.60` out / `$0.003` hit) or `deepseek-v4-pro` off-peak (`$0.66` / `$1.98` / `$0.022` hit). |
+| Groq (Llama) | `llama-3.3-70b-groq` | Llama 3.3 70B (Groq) | flagship | $0.59 | $0.79 | N/A | 1.0× | 50% | Unverified — manual check needed | `groq.com/pricing/` redirects to homepage; `console.groq.com/docs/models` lists `llama-3.3-70b-versatile` as Enterprise / `Contact Sales`. 50% Batch API discount (24h–7d) confirmed on `console.groq.com/docs/batch`. |
+| Groq (Llama) | `llama-4-scout-groq` | Llama 4 Scout 17B (Groq) | mid | $0.11 | $0.34 | N/A | 1.0× | 50% | Unverified — manual check needed | Not listed in fetched HTML of `groq.com/` or `console.groq.com/docs/models`. |
+| Groq (Llama) | `llama-3.1-8b-groq` | Llama 3.1 8B Instant (Groq) | small | $0.05 | $0.08 | N/A | 1.0× | 50% | Unverified — manual check needed | `console.groq.com/docs/models` lists `llama-3.1-8b-instant` as Enterprise / `Contact Sales` (no public per-1M rate shown); 50% Batch API discount confirmed on `console.groq.com/docs/batch`. |
 
 ## Cost Engine Modeling Assumptions
 - **Waterfall order:** Downgrade → Smart Routing → Prompt Caching → Batch API → Meterline Committed Capacity (20% off optimized list price) to prevent double-counting.

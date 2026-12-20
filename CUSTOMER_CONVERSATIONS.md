@@ -7,8 +7,9 @@ This log records genuine public developer pain points around LLM API cost optimi
 - **Date reviewed:** 2026-12-19
 - **Platform:** Reddit (`r/developersIndia`)
 - **My reply handle:** `Forward-Party9754`
-- **Source link:** Pending copy from browser address bar / comment `Share → Copy link` before final submission
-- **Status:** Initial outreach reply posted; awaiting follow-up response
+- **Post URL:** https://www.reddit.com/r/developersIndia/comments/1ymtmdq/cant_afford_claude_best_cheap_ai_setup_for_a/
+- **Share link:** https://www.reddit.com/r/developersIndia/s/C2V6dNLoBi (HTTP 301 resolves to comment `19u8trum0am2o` on post `1ymtmdq`; comment author not independently verified in-session)
+- **Status:** Initial outreach reply posted; awaiting follow-up response (no new replies as of 2026-12-20)
 
 ### Observed Pain Points
 

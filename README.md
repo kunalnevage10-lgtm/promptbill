@@ -17,7 +17,7 @@ PromptBill avoids both problems:
 - **Sequential waterfall math:** Each optimization lever runs strictly on the remaining spend left by the previous step, so the sum of lever deltas reconciles to total monthly savings (within rounding tolerance).
 - **Apples-to-apples comparisons:** Every workload displays its Top 3 eligible models at base token cost (before routing, caching, batch, or committed-capacity discounts), alongside quality tier, cache/batch support, trade-off notes, and direct links to official provider pricing pages.
 
-Early discovery notes logged in [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) (from a real `r/developersIndia` cost-management thread reviewed on 2026-12-19; source thread URL still pending link paste) highlighted three concrete gaps that shaped these design choices:
+Early discovery notes logged in [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) (from a real `r/developersIndia` cost-management thread reviewed on 2026-12-19; post URL and share link logged, no new replies as of 2026-12-20) highlighted three concrete gaps that shaped these design choices:
 
 1. Missing side-by-side savings comparisons when teams evaluate cost-cutting options (`Consistent-Dentist46`: *"I am lacking a comparison on how much it saves"*).
 2. Tight monthly budgets for early-stage and student teams (splitting `₹200–250` top-ups per member across a 4-person team), making absolute spend clarity more useful than abstract percentages.
@@ -255,19 +255,18 @@ What the **9 unit tests** in [src/lib/costEngine.test.ts](src/lib/costEngine.tes
 |---|---|---|
 | [BUILD_LOG.md](BUILD_LOG.md) | Dated daily build notes, bugs fixed, and browser-test logs (Days 1–3) | Updated through 2026-12-20; lists pending submission items |
 | [MODEL_TIERS.md](MODEL_TIERS.md) | Exact `1 / 2 / 3` task quality matrix across 18 models and benchmark URLs to audit | Heuristic priors only; external leaderboard audit pending |
-| [PRICING_SOURCES.md](PRICING_SOURCES.md) | 18-model USD/1M token catalog, modeling assumptions, and 6 official provider URLs | Initial snapshot (2026-12-18); all 18 rows marked `Pending live check` |
-| [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) | Observed developer pain points from `r/developersIndia` and outreach status | Thread URL pending copy; awaiting follow-up reply |
+| [PRICING_SOURCES.md](PRICING_SOURCES.md) | 18-model USD/1M token catalog, modeling assumptions, and 6 official provider URLs | Read-only audit 2026-12-20: `0` verified, `4` mismatches found, `14` unverified / manual check needed (`models.ts` unchanged) |
+| [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) | Observed developer pain points from `r/developersIndia` and outreach status | Thread URL and share link logged (2026-12-20); awaiting follow-up reply |
 | [AGENTS.md](AGENTS.md) | Next.js 16 agent rules block written by `next dev` | Auto-maintained; keep committed with repo |
 
 ## Known Limitations & Honest Caveats
 
 - **Live AI intake untested:** `GEMINI_API_KEY` and `OPENAI_API_KEY` are not configured in `.env.local` in this workspace; only local fallback mode (`src/lib/intakeFallback.ts`) has been exercised end to end.
-- **Pricing snapshot not yet live-audited:** All 18 model rates in `src/lib/models.ts` and `PRICING_SOURCES.md` are marked `Pending live check` against the 6 official provider pages. Do not treat them as live billing quotes without checking the linked provider pages.
+- **Pricing snapshot drift / unverified rows (audit 2026-12-20):** Read-only checks against the 6 official provider pages found **`0` verified matches**, **`4` mismatches** (`mistral-large` FAQ `$0.50 / $1.50` + caching vs `$2.00 / $6.00` snapshot; DeepSeek retired `deepseek-chat`/`deepseek-reasoner` in favor of `deepseek-flash`/`deepseek-v4-pro` with peak/off-peak rates), and **`14` unverified** rows (redirected pages, absent legacy model IDs, `Contact Sales`, or static HTML missing rate tables). `src/lib/models.ts` was left unchanged; do not treat snapshot rates as live billing quotes.
 - **Heuristic quality scores:** The `1 / 2 / 3` scores in `MODEL_TIERS.md` are initial capability priors, not benchmark-derived rankings. Reasoning-token surcharges, long-context tiered cliffs, image/audio tokens, latency SLAs, and data-residency/ZDR constraints are not modeled in v1.
 - **Steady-state cache reads only:** `cacheWriteMultiplier` (e.g., `1.25x` on Anthropic models) is stored in `src/lib/models.ts` for reference, but v1 calculates steady-state cache read savings without subtracting cache write overhead or TTL amortization.
 - **Single-instance daily spend cap:** The `/api/intake` daily cap lives in process memory (`globalThis.__promptbillIntakeUsage`). In multi-instance or serverless deployments, separate instances will not share the counter.
 - **Manual sub-threshold selection edge case (v1):** On Line 2 (`59,997` req/mo, `2,200` in / `300` out, `summarisation`, `good_enough`), manually selecting `Ministral 8B` (`qualityScore: 1`, base cost `$15.00`) causes `costEngine.ts` to keep `Ministral 8B` because the cheapest eligible score-`2` model (`Gemini 2.0 Flash-Lite`) costs `$15.30`. Because `topOptions` filters by `qualityScore >= 2`, `Ministral 8B` is absent from the Top 3 Eligible Models table and no `Recommended` badge renders there.
-- **Community discovery URL pending:** `CUSTOMER_CONVERSATIONS.md` records the `r/developersIndia` discussion and outreach handle (`Forward-Party9754`), but the exact Reddit post/comment URL has not yet been pasted in.
 
 ## Next Steps / Roadmap
 
