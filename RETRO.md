@@ -1,0 +1,44 @@
+# PromptBill — Build Retrospective
+
+## Q1: What was the hardest bug you hit, and how did you debug it?
+
+The trickiest issue was a pair of Next.js 16 `cacheComponents: true` incompatibilities in `src/app/api/intake/route.ts` and the dynamic share routes, combined with a subtle visual regression in `src/components/OptimizationCharts.tsx`. Because `next.config.ts` ships with `cacheComponents: true` and `partialPrefetching: true` enabled by default in Next.js 16.5.3, adding the familiar `export const dynamic = "force-dynamic"` and `export const runtime = "nodejs"` exports to `POST /api/intake` caused Next.js to reject the route during local browser testing. Instead of turning off `cacheComponents` or patching around warnings, I read the bundled framework docs under `node_modules/next/dist/docs/` as instructed by `AGENTS.md`. That confirmed route segment config exports are incompatible with `cacheComponents`, and for dynamic server pages like `src/app/r/[id]/page.tsx`, the idiomatic replacement is calling `await connection()` from `next/server` inside a `<Suspense>` boundary so the static shell prerenders cleanly while database reads stream per request.
+
+Separately, during the README verification audit, I spotted a formatting bug inside `src/components/OptimizationCharts.tsx`: `formatDeltaUsd()` was updated on Day 3 to return `−$X.XX` for positive savings (avoiding `−$0.00` on zero-dollar steps), but the five waterfall `deltaLabel:` call sites still wrapped it in `` `−${formatDeltaUsd(...)}` ``, which double-prepended the minus sign. Checking `git diff` and reading both the helper definition and all eight `deltaLabel:` sites confirmed the three `formatUsd(...)` baseline/total rows were fine and only the five step rows needed fixing. A five-line surgical patch followed by `lint`, `typecheck`, `test`, and `next build` resolved both issues cleanly without unrelated churn.
+
+## Q2: What is one decision you reversed during the build, and why?
+
+Early on I planned to install the official `@supabase/supabase-js`, `resend`, and AI provider SDKs, and to wait on live `.env.local` keys before exercising the full flow. I reversed that decision after hitting real peer dependency friction on Day 1: Next.js 16 ships with ESLint 10 and `@types/node@20`, which clashed with `vitest@5` and required `--legacy-peer-deps` plus an explicit `vite` devDependency just to get tests running locally and in GitHub Actions. Adding three more heavyweight SDKs would have widened the dependency graph, slowed installs, and risked breaking Vercel or CI resolution for a handful of simple HTTP calls.
+
+Switching to native `fetch` against Supabase PostgREST (`src/lib/supabaseRest.ts`), Resend's REST endpoint (`src/lib/email.ts`), and Gemini/OpenAI HTTP APIs (`src/app/api/intake/route.ts`), paired with Node's built-in `node:crypto` for report IDs, cut bundle bloat and gave me explicit `AbortSignal.timeout()` bounds and crystal-clear `cache: "no-store"` control on every external call. Just as importantly, making the entire app work out of the box without `.env.local` (local regex fallback on intake, honest HTTP `503` on unconfigured `/api/leads`, `emailStatus: "skipped"` without Resend) kept local tests, builds, and recruiter reviews frictionless. I made a second restraint reversal after the `2026-12-20` pricing audit: rather than rushing unverified rate edits into `src/lib/models.ts`, I documented the four mismatches and fourteen unverified rows honestly in `PRICING_SOURCES.md` so code, unit tests, and worked examples stay consistent until a deliberate catalog refresh.
+
+## Q3: How did plain-English intake evolve? Show a real failing input and fix.
+
+Plain-English intake started from a single assumption: users write terse, predictable snippets like `100k requests/month`. That broke immediately during Day 2 browser testing against the realistic `RAG + Summaries` preset in `src/components/PromptBillApp.tsx`:
+
+```text
+80k internal docs RAG QA requests/month on Gemini 2.5 Pro, 2500 input tokens, 350 output tokens, 55% shared prefix
+60k meeting notes summaries/month on GPT-4o, 2200 input tokens, 300 output tokens, 80% async batchable
+```
+
+Two real bugs surfaced right away in `src/lib/intakeFallback.ts`. First, `buildLabel()` used a loose regex meant to strip leading list numbers (like `1. ` or `2) `), which accidentally stripped the digits from `80k` and turned the card label into `k internal docs...`. I tightened the regex to `^(?:[-*•]+\s*|\d+[.)]\s+)` so only actual bullets or numbered-list markers are removed. Second, `detectRequestsPerMonth()` failed to extract `80,000` and `60,000` because descriptor words (`internal docs RAG QA` and `meeting notes`) sat between the scaled number and `requests/month` or `summaries/month`. Allowing up to six non-`tokens` descriptor words—while excluding `%` signs and model-name tokens like `flash`, `mini`, or `sonnet`—fixed both lines accurately without mistaking `2500 input tokens` for request volume.
+
+On the LLM path (`POST /api/intake`), the main evolution was tightening the contract: injecting all 18 valid model IDs directly into `buildSystemPrompt()`, adding an explicit prompt-injection guard, validating with Zod v4 (`intakeResponseSchema`), flagging guessed fields via `inferredFields` amber tags, and enforcing per-IP rate limits (`10/min`) plus a hard-clamped `$5.00/day` spend ceiling (`$0.50` default).
+
+## Q4: How did you use AI coding tools, what didn't you trust them with, and what mistake did you catch?
+
+I used Gemini and Antigravity as pair-programming assistants for scaffolding repetitive boilerplate (Zod schemas, Tailwind layouts, Recharts wiring, Supabase PostgREST helpers, OG image JSX, and structured documentation) while driving architecture decisions, verification commands, and git commits myself. Pairing them with fast feedback loops (`eslint`, `next typegen && tsc --noEmit`, `vitest run`, and `next build`) let a 4-day sprint cover a full-stack MVP with clean CI and shareable report URLs.
+
+There were four things I explicitly did not trust AI tools to do unchecked: (1) quoting "live" LLM API pricing from memory, (2) inventing user interviews, testimonials, or fake URLs, (3) touching secrets, `.env.local`, or running `git push` with credentials, and (4) editing unrelated files during targeted bug fixes. That skepticism paid off directly during the `2026-12-20` read-only pricing audit: fetching the actual official docs caught that DeepSeek replaced `deepseek-chat` and `deepseek-reasoner` with `deepseek-flash` and `deepseek-v4-pro`, and Mistral's FAQ lists Mistral Large at `$0.50/$1.50` instead of the `$2.00/$6.00` baseline snapshot—numbers an unchecked model would have rubber-stamped from training memory.
+
+One concrete coding mistake I caught while reviewing generated code was the double-minus bug in `src/components/OptimizationCharts.tsx` (calling `` `−${formatDeltaUsd(step)}` `` after `formatDeltaUsd` already prepended `−`). Another was checking `src/app/api/intake/route.ts` line by line before creating `.env.example`, which caught that the route actually reads `DAILY_INTAKE_CALL_CAP` and `DAILY_INTAKE_USD_CAP` rather than renamed placeholders. Always reading the diff and running tests saved every one of those from shipping silently.
+
+## Q5: Self-rating (1–10) across five dimensions
+
+- **Discipline: 8/10** — Kept every commit honest to real dates, refused to fabricate live prices or user interviews, and ran `lint`, `typecheck`, `test`, and `build` before every commit, though I still need to finish the 3 live interviews and deploy/record the demo.
+- **Code quality: 8/10** — Clean separation between deterministic waterfall math, Zod validation, native `fetch` adapters, and PII-stripped server rendering with zero unnecessary SDKs, though `src/lib/models.ts` still awaits a catalog refresh and `OptimizationCharts.tsx` has the logged `Ministral 8B` manual-selection edge case.
+- **Design sense: 7/10** — Clear slate/indigo hierarchy, amber `Inferred` badges, accessible labels, and responsive waterfall/comparison charts, though real user testing with finance stakeholders and desktop/mobile polish passes remain ahead.
+- **Problem-solving: 8/10** — Debugged Next.js 16 `cacheComponents`, ESLint 10 / `vitest@5` peer conflicts, regex extraction failures, and `deltaLabel` cleanly by reading primary framework docs and diffs rather than guessing.
+- **Product thinking: 7/10** — Anchoring the whole app on anti-double-counting waterfall math, `Caching: $0.00` explanations, honest `< $50/mo` price-drop mode, and PII-stripped `/r/[id]` share cards addresses the real comparison gap seen on `r/developersIndia`, though converting those insights into 3 live calls is still pending.
+
+`[AUTHOR: adjust ratings and sentences above if you disagree before final submission.]`

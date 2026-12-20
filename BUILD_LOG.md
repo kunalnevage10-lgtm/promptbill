@@ -1,75 +1,76 @@
+# PromptBill — Build Log
+
+Strictly grounded in actual `git log` history across the 6-day assignment window (`2026-12-16` to `2026-12-21`). No commits or hours are backdated or fabricated.
+
 ## Day 1
+2026-12-16
+**Hours worked:** 0
+**Shipped today:** Pre-start — repository not initialized yet (no commits on this date).
+**Learned:** N/A
+**Stuck on:** N/A
+**Tomorrow:** Pre-start.
+
+## Day 2
+2026-12-17
+**Hours worked:** 0
+**Shipped today:** Pre-start — repository not initialized yet (no commits on this date).
+**Learned:** N/A
+**Stuck on:** N/A
+**Tomorrow:** Start building PromptBill on 2026-12-18 (compressed 4-day sprint into the 2026-12-21 deadline).
+
+## Day 3
 2026-12-18
 **Hours worked:** 3
 **Shipped today:**
-- Set up local Node.js environment, initialized Next.js 16 + TypeScript + Tailwind CSS project (`promptbill`), and pushed initial commit (`c3e518d`) to GitHub.
-- Built `src/lib/models.ts` with 18 LLM models across 6 providers (OpenAI, Anthropic, Google, Mistral, DeepSeek, Groq) including flagship, mid, and small tiers plus cache and batch pricing metadata.
-- Built deterministic cost engine (`src/lib/costEngine.ts`) using a strict waterfall order (downgrade -> routing -> caching -> batch -> 20% Meterline committed capacity discount) to prevent double-counting.
-- Added Zod intake validation schema (`src/lib/schema.ts`), 9 unit tests in `src/lib/costEngine.test.ts` (all passing locally), `typecheck`/`test` scripts in `package.json`, and GitHub Actions workflow (`.github/workflows/ci.yml`).
-- Assumption logged: Starting on 2026-12-18 with a 2026-12-21 deadline gives 4 calendar days instead of 6. Keeping all commits and logs strictly honest to actual build dates.
+- Initialized Next.js 16 + TypeScript + Tailwind CSS project (`d9ae978`, `c3e518d`) and GitHub Actions CI (`4e5b0a0`, `.github/workflows/ci.yml`).
+- Added 18-model catalog (`src/lib/models.ts`), 5-step sequential waterfall engine (`src/lib/costEngine.ts`), and Zod intake schema (`src/lib/schema.ts`) (`0e1d578`).
+- Added 9 unit tests in `src/lib/costEngine.test.ts` (`37c266f`), initial `PRICING_SOURCES.md` and `MODEL_TIERS.md` (`602bfe1`), and Day 1 build log (`eee6839`).
 **Learned:**
-- Next.js 16 ships with ESLint 10 and `@types/node@20`, which triggered peer dependency conflicts with `vitest@5`. Installing `vitest` and `vite` explicitly with `--legacy-peer-deps` resolved the issue both locally and for CI.
+- Next.js 16 ships with ESLint 10 and `@types/node@20`, requiring `vite` as an explicit devDependency and `--legacy-peer-deps` with `vitest@5` locally and in CI.
 - Running `next typegen && tsc --noEmit` catches route type issues on fresh CI runners where `.next/types` does not exist yet.
-- Applying caching on top of the post-downgrade, non-routed traffic share avoids wildly inflating savings on expensive baseline models.
+- Applying caching on top of the post-downgrade, non-routed traffic share avoids inflating savings on expensive baseline models.
 **Stuck on:**
-- Hit a PowerShell execution policy block when running `npx` and a missing `vite` module error after installing `vitest` with `--legacy-peer-deps`—both fixed after updating `CurrentUser` execution policy and adding `vite` as a devDependency.
-- Brief JSON syntax mistake in `package.json` while adding scripts (placed them outside the `"scripts"` object); fixed and verified locally.
+- Hit a PowerShell execution policy block running `npx` and a missing `vite` module error after `--legacy-peer-deps`; also fixed a brief JSON placement typo in `package.json` scripts.
 **Tomorrow:**
-- Verify every official pricing URL and benchmark source for `PRICING_SOURCES.md` and `MODEL_TIERS.md`.
-- Build the workload input UI with `localStorage` persistence and the plain-English LLM intake API route (with schema validation, manual fallback, and daily spend cap).
-- Reach out to 3 developers/founders who pay for LLM APIs to schedule short 10-minute interviews for `CUSTOMER_CONVERSATIONS.md`.
+- Build `POST /api/intake` with fallback parser and editable workload UI with `localStorage` persistence; start community pain-point discovery.
 
-## Day 2 — 2026-12-19 (Intake API, Fallback Parser & Workload UI)
+## Day 4
+2026-12-19
+**Hours worked:** Unrecorded (hours not tracked during session; see commit `ad11087`)
+**Shipped today:**
+- Built `src/lib/intakeFallback.ts` (deterministic local parser with `inferredFields`), `src/app/api/intake/route.ts` (Gemini/OpenAI support, daily cap, safe fallback), and `src/components/PromptBillApp.tsx` with presets, `Inferred` amber badges, `localStorage` persistence, and live KPI cards (`ad11087`).
+- Posted outreach reply on a real `r/developersIndia` LLM cost-comparison thread.
+**Learned:**
+- Next.js 16 `cacheComponents` rejects `export const dynamic = "force-dynamic"` and `export const runtime = "nodejs"` on route handlers.
+- Real user phrasing puts descriptor words between volumes and units (e.g., `80k internal docs RAG QA requests/month`), so regexes need bounded wildcard words while ignoring model names and token counts.
+**Stuck on:**
+- Fixed `buildLabel()` stripping leading digits (`80k -> k`) and `detectRequestsPerMonth()` missing volumes with words between number and unit.
+- Live Gemini/OpenAI intake calls remained untested without `.env.local` keys.
+**Tomorrow:**
+- Build Recharts waterfall/comparison visualizations, Top 3 model matrix, discovery log, backend lead capture, and final documentation.
 
-### Built
-- Added `src/lib/intakeFallback.ts` — deterministic local plain-English parser with `inferredFields` tracking and Zod validation (`validateIntakePayload`).
-- Added `src/app/api/intake/route.ts` (`POST /api/intake`) — supports Gemini (`x-goog-api-key`) and OpenAI (`Authorization: Bearer`) when keys exist in `.env.local`, includes an in-memory daily usage cap (`50` calls / `$0.50` default), and falls back safely to the local parser when no key is set or upstream output fails validation.
-- Added `src/components/PromptBillApp.tsx` and updated `src/app/page.tsx` — plain-English intake box with presets, editable workload cards, `Inferred` amber badges that clear on edit, `localStorage` persistence, live 4-card KPI summary, and waterfall totals strip connected to `costEngine.ts`.
+## Day 5
+2026-12-20
+**Hours worked:** Unrecorded (hours not tracked during session; see commits `87dfa8d`, `abcc9df`, `a9a92fa`, `e37d39e`)
+**Shipped today:**
+- Added `src/components/OptimizationCharts.tsx` (waterfall chart + step delta table, per-line bar chart, `Caching: $0.00` explanation callout, Top 3 Eligible Models matrix with `pricingUrl` links, Markdown summary export) and `CUSTOMER_CONVERSATIONS.md` (`87dfa8d`).
+- Rewrote `README.md` from verified source facts and fixed the double-minus `deltaLabel` bug in `src/components/OptimizationCharts.tsx` (`abcc9df`).
+- Logged real `r/developersIndia` post URL and share link (`s/C2V6dNLoBi` -> comment `19u8trum0am2o`) and completed read-only HTTP pricing audit across all 6 providers in `PRICING_SOURCES.md` (`a9a92fa`: `0` verified, `4` mismatches, `14` unverified; `src/lib/models.ts` unchanged).
+- Added MVP backend/sharing/security stack with zero new dependencies (`e37d39e`): `supabase/schema.sql`, `src/lib/rateLimit.ts`, `src/lib/reportSchema.ts`, `src/lib/supabaseRest.ts`, `src/lib/email.ts`, `POST /api/leads`, per-IP rate limiting + `$5/day` clamp in `POST /api/intake`, `src/components/SaveReportCard.tsx`, `/r/[id]/page.tsx`, `/r/[id]/opengraph-image.tsx`, 7 new tests in `src/lib/validation.test.ts` (`16/16` total passing), `.env.example`, and `vercel.json`.
+- Created/updated full documentation set (`ARCHITECTURE.md`, `PROMPTS.md`, `TESTS.md`, `GTM.md`, `UNIT_ECONOMICS.md`, `LANDING_COPY.md`, `METRICS.md`, `RETRO.md`, `BUILD_LOG.md`, `PRICING_SOURCES.md`, `MODEL_TIERS.md`, `CUSTOMER_CONVERSATIONS.md`, `README.md`).
+**Learned:**
+- Calling `await connection()` inside `<Suspense>` keeps dynamic Supabase reads compatible with Next.js 16 `cacheComponents: true` (Partial Prerender static shell + streamed content).
+- DeepSeek retired `deepseek-chat`/`deepseek-reasoner` in favor of `deepseek-flash`/`deepseek-v4-pro`, and Mistral's FAQ lists Mistral Large at `$0.50/$1.50` — verifying live pages prevents stale catalog claims.
+**Stuck on:**
+- Logged v1 edge case: manually selecting `Ministral 8B` (score `1`) on a `good_enough` summarisation line causes `costEngine.ts` to keep it while `topOptions` filters by score `>= 2`.
+- 14 provider pricing rows still require manual console/JS verification; no live Supabase/Resend/Gemini `.env.local` keys configured in this workspace yet.
+**Tomorrow:**
+- Deploy to Vercel with env vars, record demo video, capture screenshots under `public/screenshots/`, complete 3 real user interviews, and decide whether to refresh `src/lib/models.ts`.
 
-### Bugs Caught & Fixed During Browser Testing
-- Removed `export const dynamic = "force-dynamic"` and `export const runtime = "nodejs"` from `src/app/api/intake/route.ts` because Next.js `cacheComponents` rejects both route segment config exports.
-- Fixed `buildLabel()` regex in `src/lib/intakeFallback.ts` that was stripping leading digits from labels (e.g., `80k` → `k`).
-- Updated `detectRequestsPerMonth()` regex in `src/lib/intakeFallback.ts` to handle words between volume and unit (e.g., `80k internal docs RAG QA requests/month` and `60k meeting notes summaries/month`).
-
-### Verification & Notes
-- Verified locally on `http://localhost:3000`: fallback mode parsed both preset lines (`80,000` and `60,000` req/mo; `$1,040` current spend → `$31.12` optimized → `$24.89` with Meterline, saving `$1,015/mo`).
-- Live Gemini/OpenAI intake calls are not tested yet because `.env.local` has no API key configured; only local fallback mode was exercised.
-- Real community pain-point discovery started on `r/developersIndia` (reply posted on cost-comparison thread); source links to be logged in `CUSTOMER_CONVERSATIONS.md` on Day 3.
-
-## Day 3 — 2026-12-20 (Charts, Model Matrix, Polish & Discovery Log)
-
-### Built
-- Added `src/components/OptimizationCharts.tsx` using Recharts (`recharts` already installed):
-  - Monthly Cost Savings Waterfall chart (`Current → Downgrade → Routing → Caching → Batch → Optimized → Meterline → Final Bill`) with hover tooltips and step delta table.
-  - Per-line spend comparison bar chart (`Current` vs `Optimized (API)` vs `Meterline −20%`).
-  - Inline explanation callout when `repeatedPrefixShare > 0` and the recommended model has `cacheReadPer1M: null`.
-  - Top 3 Eligible Models comparison matrix per workload with base monthly cost, quality tier, cache/batch support, trade-off notes, and official `pricingUrl` links.
-  - **Copy Markdown Summary** button for sharing optimization reports.
-- Updated `src/components/PromptBillApp.tsx` to render `<OptimizationCharts />` and refreshed the footer note to reflect current features and snapshot caveats.
-- Added `CUSTOMER_CONVERSATIONS.md` documenting real `r/developersIndia` pain points (savings-comparison gap from `Consistent-Dentist46`, student budget constraints from OP, and India payment friction from `ImplementCreative106`; outreach reply posted under `Forward-Party9754`).
-
-### Polish & Edge Case Logged
-- Added `formatDeltaUsd()` in `src/components/OptimizationCharts.tsx` so zero-dollar steps display `$0.00` instead of `−$0.00`.
-- **Known v1 edge case observed during browser testing:** On Line 2 (`59,997` req/mo, `2,200` in / `300` out, `summarisation`, `good_enough`), manually selecting `Ministral 8B` (`qualityScore: 1`, base cost `$15.00`) causes `costEngine.ts` to keep `Ministral 8B` because the cheapest eligible score-2 model (`Gemini 2.0 Flash-Lite`) costs `$15.30`. The Top 3 eligible table filters by `qualityScore >= 2`, so `Ministral 8B` is omitted and no `Recommended` badge appears in that table.
-
-### Still Pending Before Submission
-- Paste the exact `r/developersIndia` post and comment URL into `CUSTOMER_CONVERSATIONS.md` (and note any follow-up reply if received).
-- Verify the 18 model rates in `PRICING_SOURCES.md` against the 6 official provider pages and update `src/lib/models.ts` if any rate changed.
-- Live Gemini/OpenAI `/api/intake` call remains untested while `.env.local` has no API key configured.
-
-
-## Day 4 — 2026-12-20 (Final Documentation & Pricing Audit)
-
-### Completed (Docs-Only)
-- Updated `CUSTOMER_CONVERSATIONS.md` with the exact `r/developersIndia` post URL (`https://www.reddit.com/r/developersIndia/comments/1ymtmdq/cant_afford_claude_best_cheap_ai_setup_for_a/`) and Reddit share link (`https://www.reddit.com/r/developersIndia/s/C2V6dNLoBi`, HTTP 301 resolves to comment `19u8trum0am2o`; comment author not independently verified in-session). No new replies as of 2026-12-20.
-- Performed a read-only HTTP audit of all 6 official provider pricing pages (plus current docs pages where pricing URLs redirected) and recorded results in `PRICING_SOURCES.md` without modifying `src/lib/models.ts`:
-  - `0` verified matches
-  - `4` mismatches found: `mistral-large` (`mistral.ai/pricing/` FAQ reports `$0.50` in / `$1.50` out per 1M and caching up to 90%) and `deepseek-r1` / `deepseek-chat` / `deepseek-chat-offpeak` (`deepseek-reasoner` and `deepseek-chat` are absent on `api-docs.deepseek.com/quick_start/pricing/`, replaced by `deepseek-flash` and `deepseek-v4-pro` with peak/off-peak pricing)
-  - `14` unverified / manual check needed across OpenAI, Anthropic, Google, Mistral (`mistral-small`, `ministral-8b`), and Groq due to redirects, omitted/superseded legacy model IDs, `Contact Sales` listings, or static HTML missing rate tables
-- Updated `README.md` to remove the pending Reddit URL caveat and reflect the 2026-12-20 `PRICING_SOURCES.md` audit results. Confirmed `public/screenshots/` does not exist yet, so no screenshot embeds were added.
-
-### Still Pending / Manual Follow-Up
-- Decide whether to refresh `src/lib/models.ts` (plus unit tests and the README worked example) to current provider model IDs and rates.
-- Complete manual pricing checks in authenticated/JS-rendered provider consoles for the 14 unverified rows and cross-check `MODEL_TIERS.md` heuristic scores.
-- Add captured screenshots under `public/screenshots/` if visual embeds are desired in `README.md`.
-- Test live Gemini/OpenAI `POST /api/intake` with `.env.local` configured.
+## Day 6
+2026-12-21
+**Hours worked:** 0
+**Shipped today:** Pending (future date relative to 2026-12-20; reserved for final deploy, demo video, screenshots, live interviews, and submission polish).
+**Learned:** N/A
+**Stuck on:** N/A
+**Tomorrow:** Submission deadline.

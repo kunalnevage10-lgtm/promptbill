@@ -1,8 +1,56 @@
 # Customer Conversations & Community Discovery
 
-This log records genuine public developer pain points around LLM API cost optimization reviewed during the PromptBill sprint. All entries reflect real observed threads; no synthetic interviews or unverified promo pricing are included.
+This document separates **real secondary community research** from the **3 required live developer/founder interviews**. No synthetic interviews, fabricated quotes, or unverified promotional pricing are included.
 
-## Thread 1 — `r/developersIndia` (LLM Cost-Management Discussion)
+---
+
+## Conversation 1 — [PENDING REAL INTERVIEW]
+
+- **Date:** `[YYYY-MM-DD]`
+- **Initials:** `[e.g. A.K.]`
+- **Role:** `[e.g. Staff AI Engineer / CTO]`
+- **Company stage:** `[e.g. Seed / Series A, headcount]`
+- **Monthly LLM spend:** `[$ amount / providers]`
+- **Direct quotes (3+ verbatim):**
+  1. `"[QUOTE 1]"`
+  2. `"[QUOTE 2]"`
+  3. `"[QUOTE 3]"`
+- **Most surprising insight:** `[PENDING]`
+- **Product change made or queued from this call:** `[PENDING]`
+
+## Conversation 2 — [PENDING REAL INTERVIEW]
+
+- **Date:** `[YYYY-MM-DD]`
+- **Initials:** `[e.g. R.S.]`
+- **Role:** `[e.g. Head of Platform]`
+- **Company stage:** `[e.g. Series A B2B SaaS]`
+- **Monthly LLM spend:** `[$ amount / providers]`
+- **Direct quotes (3+ verbatim):**
+  1. `"[QUOTE 1]"`
+  2. `"[QUOTE 2]"`
+  3. `"[QUOTE 3]"`
+- **Most surprising insight:** `[PENDING]`
+- **Product change made or queued from this call:** `[PENDING]`
+
+## Conversation 3 — [PENDING REAL INTERVIEW]
+
+- **Date:** `[YYYY-MM-DD]`
+- **Initials:** `[e.g. M.P.]`
+- **Role:** `[e.g. Technical Founder]`
+- **Company stage:** `[e.g. Bootstrapped / Pre-seed]`
+- **Monthly LLM spend:** `[$ amount / providers]`
+- **Direct quotes (3+ verbatim):**
+  1. `"[QUOTE 1]"`
+  2. `"[QUOTE 2]"`
+  3. `"[QUOTE 3]"`
+- **Most surprising insight:** `[PENDING]`
+- **Product change made or queued from this call:** `[PENDING]`
+
+---
+
+## Secondary Community Research (Not counted toward the 3 live interviews)
+
+### Thread 1 — `r/developersIndia` (LLM Cost-Management Discussion)
 
 - **Date reviewed:** 2026-12-19
 - **Platform:** Reddit (`r/developersIndia`)
@@ -11,7 +59,7 @@ This log records genuine public developer pain points around LLM API cost optimi
 - **Share link:** https://www.reddit.com/r/developersIndia/s/C2V6dNLoBi (HTTP 301 resolves to comment `19u8trum0am2o` on post `1ymtmdq`; comment author not independently verified in-session)
 - **Status:** Initial outreach reply posted; awaiting follow-up response (no new replies as of 2026-12-20)
 
-### Observed Pain Points
+#### Observed Pain Points
 
 1. **Direct savings comparison gap (`Consistent-Dentist46`)**
    - Working on a company cost-saving project and specifically asked for more detail because of missing comparison visibility.
@@ -28,7 +76,7 @@ This log records genuine public developer pain points around LLM API cost optimi
    - Flagged that switching to lower-cost providers from India can be blocked by lack of UPI support and the need for international cards.
    - **Note:** Any informal promotional rates mentioned in replies were intentionally excluded from `src/lib/models.ts` because they are not verified against official provider pricing pages.
 
-## Takeaways Mapped to Product Decisions
+#### Takeaways Mapped to Product Decisions
 
 - **Show apples-to-apples comparisons**, not just a single headline saving number (implemented via the Waterfall chart + Top 3 table).
 - **Avoid double-counting discounts** so teams trust the projected number (implemented via sequential waterfall calculation in `costEngine.ts`).

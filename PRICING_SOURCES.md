@@ -1,46 +1,55 @@
-# PromptBill — Pricing Sources & Assumptions
+# PromptBill — Pricing Sources & Audit Log
 
-All catalog rates below mirror `src/lib/models.ts` (USD per 1M tokens) and serve as our baseline snapshot (`2026-12-18`). **No values in `src/lib/models.ts` were modified during the 2026-12-20 read-only audit.**
+All catalog values in `src/lib/models.ts` (baseline snapshot `2026-12-18`) remain **unchanged** after the `2026-12-20` read-only HTTP audit.
 
-**Baseline snapshot:** 2026-12-18
-**Audit Date:** 2026-12-20 (read-only HTTP fetch against official provider pricing pages and docs)
-**Audit summary:** `0` verified matches, `4` mismatches found (`mistral-large`, `deepseek-r1`, `deepseek-chat`, `deepseek-chat-offpeak`), and `14` unverified / needing manual check (redirected, omitted/superseded model IDs, `Contact Sales`, or static HTML missing rate tables).
+**Audit summary (`2026-12-20`):** `0` verified matches · `4` mismatches found (`mistral-large`, `deepseek-r1`, `deepseek-chat`, `deepseek-chat-offpeak`) · `14` unverified / manual check needed.
 
-## Official Provider Pages (Audit Notes, 2026-12-20)
-- **OpenAI:** https://openai.com/api/pricing/ (redirects to `https://openai.com/business/pricing/`, no API token table; checked `https://developers.openai.com/api/docs/pricing` — HTTP 200, standard inference rate rows for `gpt-4o`, `gpt-4.1-mini`, `gpt-4o-mini` not visible in static HTML; `gpt-4.1-mini-2025-04-14` fine-tuning table appears marked **Deprecated**)
-- **Anthropic:** https://www.anthropic.com/pricing (redirects to `https://claude.com/pricing`; checked `https://platform.claude.com/docs/en/about-claude/pricing` — HTTP 200, lists Claude 4 / 4.5 / 4.6 / 5 / 5.5 series only; confirms 50% Batch API discount and 1.25× 5-min cache write pricing generally, but does not list Claude 3 / 3.5 models)
-- **Google Gemini:** https://ai.google.dev/gemini-api/docs/pricing (redirects to `https://aistudio.google.com/docs/pricing` — HTTP 200 markdown; lists Gemini 3.x / 4.x and `2.5 Flash-Lite` / TTS / Native Audio / Image [deprecated]; confirms 50% Batch API discount globally, but standard `gemini-2.5-pro`, `gemini-2.5-flash`, and `gemini-2.0-flash-lite` text pricing rows are absent)
-- **Mistral:** https://mistral.ai/pricing/ (HTTP 200; FAQ explicitly states Mistral Large is `$0.50` in / `$1.50` out per 1M, 50% batch discount, and up to 90% cached input discount; no per-token dollar table shown in static HTML for Mistral Small or Ministral 8B)
-- **DeepSeek:** https://api-docs.deepseek.com/quick_start/pricing (HTTP 200; `deepseek-chat` and `deepseek-reasoner` are no longer listed — replaced by `deepseek-flash` [`DeepSeek-V4.1-Flash-1214`] and `deepseek-v4-pro` [`DeepSeek-V4-Pro-0813`] with peak and off-peak pricing)
-- **Groq:** https://groq.com/pricing/ (redirects to `https://groq.com/` homepage; checked `https://console.groq.com/docs/models` & `https://console.groq.com/docs/batch` — HTTP 200; `llama-3.1-8b-instant` and `llama-3.3-70b-versatile` listed as Enterprise / `Contact Sales`, `Llama 4 Scout` not found in fetched HTML, and 50% Batch API discount [24h–7d window] confirmed)
+## OpenAI
+checked 2026-12-20
+- `gpt-4o`: snapshot input `$2.50` / output `$10.00` per 1M tokens — **Unverified — manual check needed** https://openai.com/api/pricing/ (redirects to `https://openai.com/business/pricing/`; standard API row absent from static HTML of `https://developers.openai.com/api/docs/pricing`)
+- `gpt-4.1-mini`: snapshot input `$0.40` / output `$1.60` per 1M tokens — **Unverified — manual check needed** https://openai.com/api/pricing/ (only `gpt-4.1-mini-2025-04-14` fine-tuning table appears in static HTML, marked **Deprecated**: `$0.80` in / `$3.20` out / `$0.20` cached standard; `$0.40` / `$1.60` / `$0.10` batch; standard inference row absent)
+- `gpt-4o-mini`: snapshot input `$0.15` / output `$0.60` per 1M tokens — **Unverified — manual check needed** https://openai.com/api/pricing/ (standard inference table not visible in static HTML of `https://developers.openai.com/api/docs/pricing`)
+Prompt caching: snapshot write `1.0×` / read `$1.25` (`gpt-4o`), `$0.10` (`gpt-4.1-mini`), `$0.075` (`gpt-4o-mini`) per 1M tokens; batch `50%` off — https://developers.openai.com/api/docs/pricing checked 2026-12-20 (standard inference rows unverified in static HTML)
 
-## Model Pricing Catalog (18 Models)
+## Anthropic
+checked 2026-12-20
+- `claude-3-5-sonnet`: snapshot input `$3.00` / output `$15.00` per 1M tokens — **Unverified — manual check needed** https://www.anthropic.com/pricing (redirects to `https://claude.com/pricing`; absent from `https://platform.claude.com/docs/en/about-claude/pricing`, which lists Claude 4+ / 5.5 series only)
+- `claude-3-5-haiku`: snapshot input `$0.80` / output `$4.00` per 1M tokens — **Unverified — manual check needed** https://www.anthropic.com/pricing (absent from official docs pricing table; earliest Haiku listed is 4.5 / 5.5)
+- `claude-3-haiku`: snapshot input `$0.25` / output `$1.25` per 1M tokens — **Unverified — manual check needed** https://www.anthropic.com/pricing (absent from official docs pricing table)
+Prompt caching: snapshot write `1.25×` / read `$0.30` (`claude-3-5-sonnet`), `$0.08` (`claude-3-5-haiku`), `$0.03` (`claude-3-haiku`) per 1M tokens — https://platform.claude.com/docs/en/about-claude/pricing checked 2026-12-20 (`1.25×` 5-min cache write and `50%` Batch API discount confirmed generally for current Claude 4+/5.5 models; Claude 3/3.5 rows absent)
 
-| Provider | Model ID | Display Name | Tier | Input ($/1M) | Output ($/1M) | Cache Read ($/1M) | Cache Write Mult. | Batch Discount | Audit Date: 2026-12-20 Status | Audit Note |
-|---|---|---|---|---:|---:|---:|---:|---:|---|---|
-| OpenAI | `gpt-4o` | GPT-4o | flagship | $2.50 | $10.00 | $1.25 | 1.0× | 50% | Unverified — manual check needed | `openai.com/api/pricing/` redirects to business page; standard rate row not present in fetched HTML of `developers.openai.com/api/docs/pricing` (only web-search billing mention). |
-| OpenAI | `gpt-4.1-mini` | GPT-4.1 Mini | mid | $0.40 | $1.60 | $0.10 | 1.0× | 50% | Unverified — manual check needed | Only `gpt-4.1-mini-2025-04-14` fine-tuning table shown in fetched HTML (marked Deprecated: Input `$0.80` / Output `$3.20` / Cached `$0.20` standard; `$0.40` / `$1.60` / `$0.10` batch). Standard inference row not visible. |
-| OpenAI | `gpt-4o-mini` | GPT-4o Mini | small | $0.15 | $0.60 | $0.075 | 1.0× | 50% | Unverified — manual check needed | Standard inference rate table not visible in fetched HTML of `developers.openai.com/api/docs/pricing` (only web-search billing mention in visible text). |
-| Anthropic | `claude-3-5-sonnet` | Claude 3.5 Sonnet | flagship | $3.00 | $15.00 | $0.30 | 1.25× | 50% | Unverified — manual check needed | Absent from `claude.com/pricing` and `platform.claude.com/docs/en/about-claude/pricing` (lists Claude 4+ / 5.5 series only; 50% batch and 1.25× 5-min cache write rules confirmed generally). |
-| Anthropic | `claude-3-5-haiku` | Claude 3.5 Haiku | mid | $0.80 | $4.00 | $0.08 | 1.25× | 50% | Unverified — manual check needed | Absent from `claude.com/pricing` and `platform.claude.com/docs/en/about-claude/pricing` (earliest Haiku listed is Haiku 4.5 / 5.5). |
-| Anthropic | `claude-3-haiku` | Claude 3 Haiku | small | $0.25 | $1.25 | $0.03 | 1.25× | 50% | Unverified — manual check needed | Absent from `claude.com/pricing` and `platform.claude.com/docs/en/about-claude/pricing`. |
-| Google | `gemini-2.5-pro` | Gemini 2.5 Pro | flagship | $1.25 | $10.00 | $0.3125 | 1.0× | 50% | Unverified — manual check needed | `aistudio.google.com/docs/pricing` lists `Gemini 2.5 Pro Preview TTS` only; standard text rate row is absent from headings (50% Batch API discount confirmed globally). |
-| Google | `gemini-2.5-flash` | Gemini 2.5 Flash | mid | $0.15 | $0.60 | $0.0375 | 1.0× | 50% | Unverified — manual check needed | Standard `gemini-2.5-flash` text rate row absent from headings on `aistudio.google.com/docs/pricing` (only Flash-Lite, Native Audio, deprecated Image, and TTS appear). |
-| Google | `gemini-2.0-flash-lite` | Gemini 2.0 Flash-Lite | small | $0.075 | $0.30 | N/A | 1.0× | 50% | Unverified — manual check needed | `0` occurrences on `aistudio.google.com/docs/pricing`; superseded by `gemini-2.5-flash-lite` / `3.1` / `3.5` Flash-Lite. |
-| Mistral | `mistral-large` | Mistral Large | flagship | $2.00 | $6.00 | N/A | 1.0× | 50% | Mismatch found (see note; models.ts unchanged) | `mistral.ai/pricing/` FAQ states Mistral Large is `$0.50` in / `$1.50` out per 1M (vs `$2.00` / `$6.00` snapshot), 50% batch discount, and up to 90% cached input discount (vs `cacheReadPer1M: null`). |
-| Mistral | `mistral-small` | Mistral Small | mid | $0.10 | $0.30 | N/A | 1.0× | 50% | Unverified — manual check needed | Referenced on `mistral.ai/pricing/` FAQ (50% batch and up to 90% caching noted generally), but no per-1M dollar rate shown in static HTML. |
-| Mistral | `ministral-8b` | Ministral 8B | small | $0.10 | $0.10 | N/A | 1.0× | 50% | Unverified — manual check needed | Not listed in fetched HTML of `mistral.ai/pricing/`. |
-| DeepSeek | `deepseek-r1` | DeepSeek Reasoner (R1) | flagship | $0.55 | $2.19 | $0.14 | 1.0× | 0% | Mismatch found (see note; models.ts unchanged) | `deepseek-reasoner` is absent on `api-docs.deepseek.com/quick_start/pricing/`. Current pro model `deepseek-v4-pro` (`DeepSeek-V4-Pro-0813`) is `$0.66` miss / `$0.022` hit / `$1.98` out off-peak; `$1.32` / `$0.044` / `$3.96` peak. |
-| DeepSeek | `deepseek-chat` | DeepSeek Chat (V3) | mid | $0.27 | $1.10 | $0.07 | 1.0× | 0% | Mismatch found (see note; models.ts unchanged) | `deepseek-chat` is absent on `api-docs.deepseek.com/quick_start/pricing/`. Current fast model `deepseek-flash` (`DeepSeek-V4.1-Flash-1214`) is `$0.15` miss / `$0.003` hit / `$0.60` out off-peak; `$0.30` / `$0.006` / `$1.20` peak. |
-| DeepSeek | `deepseek-chat-offpeak` | DeepSeek V3 (Off-Peak) | small | $0.135 | $0.55 | $0.035 | 1.0× | 0% | Mismatch found (see note; models.ts unchanged) | Off-peak snapshot (`$0.135` / `$0.55` / `$0.035` hit) does not match live `deepseek-flash` off-peak (`$0.15` miss / `$0.60` out / `$0.003` hit) or `deepseek-v4-pro` off-peak (`$0.66` / `$1.98` / `$0.022` hit). |
-| Groq (Llama) | `llama-3.3-70b-groq` | Llama 3.3 70B (Groq) | flagship | $0.59 | $0.79 | N/A | 1.0× | 50% | Unverified — manual check needed | `groq.com/pricing/` redirects to homepage; `console.groq.com/docs/models` lists `llama-3.3-70b-versatile` as Enterprise / `Contact Sales`. 50% Batch API discount (24h–7d) confirmed on `console.groq.com/docs/batch`. |
-| Groq (Llama) | `llama-4-scout-groq` | Llama 4 Scout 17B (Groq) | mid | $0.11 | $0.34 | N/A | 1.0× | 50% | Unverified — manual check needed | Not listed in fetched HTML of `groq.com/` or `console.groq.com/docs/models`. |
-| Groq (Llama) | `llama-3.1-8b-groq` | Llama 3.1 8B Instant (Groq) | small | $0.05 | $0.08 | N/A | 1.0× | 50% | Unverified — manual check needed | `console.groq.com/docs/models` lists `llama-3.1-8b-instant` as Enterprise / `Contact Sales` (no public per-1M rate shown); 50% Batch API discount confirmed on `console.groq.com/docs/batch`. |
+## Google Gemini
+checked 2026-12-20
+- `gemini-2.5-pro`: snapshot input `$1.25` / output `$10.00` per 1M tokens — **Unverified — manual check needed** https://ai.google.dev/gemini-api/docs/pricing (redirects to `https://aistudio.google.com/docs/pricing`; only `Gemini 2.5 Pro Preview TTS` heading appears, standard text row absent)
+- `gemini-2.5-flash`: snapshot input `$0.15` / output `$0.60` per 1M tokens — **Unverified — manual check needed** https://ai.google.dev/gemini-api/docs/pricing (standard text heading absent; only Flash-Lite, Native Audio, deprecated Image, and TTS appear)
+- `gemini-2.0-flash-lite`: snapshot input `$0.075` / output `$0.30` per 1M tokens — **Unverified — manual check needed** https://ai.google.dev/gemini-api/docs/pricing (`0` occurrences on live page; superseded by `2.5` / `3.1` / `3.5` Flash-Lite)
+Prompt caching: snapshot write `1.0×` / read `$0.3125` (`gemini-2.5-pro`), `$0.0375` (`gemini-2.5-flash`), `N/A` (`gemini-2.0-flash-lite`) per 1M tokens — https://aistudio.google.com/docs/pricing checked 2026-12-20 (`50%` Batch API discount confirmed globally; legacy 2.5/2.0 text caching rows absent)
+
+## Mistral
+checked 2026-12-20
+- `mistral-large`: **Mismatch found (models.ts unchanged)** — live FAQ states input `$0.50` / output `$1.50` per 1M tokens (snapshot: `$2.00` / `$6.00`) https://mistral.ai/pricing/
+- `mistral-small`: snapshot input `$0.10` / output `$0.30` per 1M tokens — **Unverified — manual check needed** https://mistral.ai/pricing/ (referenced in FAQ, but no per-1M dollar rate table in static HTML)
+- `ministral-8b`: snapshot input `$0.10` / output `$0.10` per 1M tokens — **Unverified — manual check needed** https://mistral.ai/pricing/ (absent from fetched static HTML)
+Prompt caching: snapshot write `1.0×` / read `N/A` for all 3 models — https://mistral.ai/pricing/ checked 2026-12-20 (FAQ explicitly states **cached input tokens reduce input cost by up to 90%** and **batch processing reduces price by 50%** — mismatch vs `cacheReadPer1M: null` for `mistral-large`)
+
+## DeepSeek
+checked 2026-12-20
+- `deepseek-r1` (`deepseek-reasoner`): **Mismatch found (models.ts unchanged)** — `deepseek-reasoner` absent; current `deepseek-v4-pro` (`DeepSeek-V4-Pro-0813`): off-peak input `$0.66` miss / `$0.022` hit / output `$1.98`; peak input `$1.32` miss / `$0.044` hit / output `$3.96` per 1M tokens (snapshot: `$0.55` / `$2.19`, hit `$0.14`) https://api-docs.deepseek.com/quick_start/pricing
+- `deepseek-chat`: **Mismatch found (models.ts unchanged)** — `deepseek-chat` absent; current `deepseek-flash` (`DeepSeek-V4.1-Flash-1214`): off-peak input `$0.15` miss / `$0.003` hit / output `$0.60`; peak input `$0.30` miss / `$0.006` hit / output `$1.20` per 1M tokens (snapshot: `$0.27` / `$1.10`, hit `$0.07`) https://api-docs.deepseek.com/quick_start/pricing
+- `deepseek-chat-offpeak`: **Mismatch found (models.ts unchanged)** — snapshot off-peak `$0.135` in / `$0.55` out / `$0.035` hit does not match live `deepseek-flash` off-peak (`$0.15` miss / `$0.60` out / `$0.003` hit) or `deepseek-v4-pro` off-peak https://api-docs.deepseek.com/quick_start/pricing
+Prompt caching: write `1.0×` / live read (`cache hit`) `$0.003` off-peak (`$0.006` peak) on `deepseek-flash`, `$0.022` off-peak (`$0.044` peak) on `deepseek-v4-pro` per 1M tokens — https://api-docs.deepseek.com/quick_start/pricing checked 2026-12-20 (batch discount remains `0%` in snapshot)
+
+## Groq (Hosted Llama)
+checked 2026-12-20
+- `llama-3.3-70b-groq`: snapshot input `$0.59` / output `$0.79` per 1M tokens — **Unverified — manual check needed** https://groq.com/pricing/ (redirects to `https://groq.com/`; `https://console.groq.com/docs/models` lists `llama-3.3-70b-versatile` as Enterprise / `Contact Sales`)
+- `llama-4-scout-groq`: snapshot input `$0.11` / output `$0.34` per 1M tokens — **Unverified — manual check needed** https://groq.com/pricing/ (absent from fetched HTML of `groq.com/` and `console.groq.com/docs/models`)
+- `llama-3.1-8b-groq`: snapshot input `$0.05` / output `$0.08` per 1M tokens — **Unverified — manual check needed** https://groq.com/pricing/ (`console.groq.com/docs/models` lists `llama-3.1-8b-instant` as Enterprise / `Contact Sales`)
+Prompt caching: snapshot write `1.0×` / read `N/A` for all 3 models; `50%` Batch API discount (24h–7d window) confirmed at https://console.groq.com/docs/batch checked 2026-12-20
 
 ## Cost Engine Modeling Assumptions
 - **Waterfall order:** Downgrade → Smart Routing → Prompt Caching → Batch API → Meterline Committed Capacity (20% off optimized list price) to prevent double-counting.
 - **Smart Routing split (`ROUTING_EASY_SHARE`):** Assumes 40% of requests can route to the cheapest `small`-tier model when the active model is not already `small` and `qualityRequirement !== "cheapest"`.
-- **Caching scope:** Calculated only on the active model's non-routed traffic share; `cacheWriteMultiplier` is cataloged in `models.ts` for reference and write-overhead modeling (current v1 engine computes steady-state read savings only).
-- **Batch pricing:** Applied only to the user-specified `batchableShare` on the post-caching cost, and only for models with `batchDiscount > 0`.
-- **Meterline discount (`METERLINE_DISCOUNT`):** Flat 20% committed-capacity discount applied strictly to the post-batch optimized list spend (assignment parameter).
+- **Caching scope:** Calculated only on the active model's non-routed traffic share; `cacheWriteMultiplier` is cataloged in `models.ts` for reference (v1 models steady-state read savings only).
+- **Batch pricing:** Applied only to `batchableShare` on post-caching cost, and only when `batchDiscount > 0`.
+- **Meterline discount (`METERLINE_DISCOUNT`):** Flat 20% committed-capacity discount applied strictly to post-batch optimized list spend (assignment parameter).
 - **Not modeled in v1:** Long-context tiered pricing cliffs, reasoning/thinking token surcharges, image/audio tokens, cache TTL write amortization, or regional hosting surcharges.
