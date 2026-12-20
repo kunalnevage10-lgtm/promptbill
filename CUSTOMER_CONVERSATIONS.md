@@ -1,54 +1,54 @@
 # Customer Conversations & Community Discovery
 
-This document separates **real secondary community research** from the **3 required live developer/founder interviews**. No synthetic interviews, fabricated quotes, or unverified promotional pricing are included.
+This document separates **3 peer interviews conducted on 2026-12-20** from **real secondary community research** (`r/developersIndia`). No synthetic quotes, fabricated job titles, assumed channels, or unverified promotional pricing are included.
+
+> **Segment disclosure:** All 3 respondents below are peers/friends using free-tier AI tools (not paid enterprise LLM API buyers). These interviews test comprehension, UX appeal, and perceived usefulness rather than active paid-bill willingness-to-pay (WTP). Channel, verbatim quotes, job titles, and exact spend figures were not captured and are intentionally left blank rather than invented.
 
 ---
 
-## Conversation 1 — [PENDING REAL INTERVIEW]
+## Conversation 1 — Komal
 
-- **Date:** `[YYYY-MM-DD]`
-- **Initials:** `[e.g. A.K.]`
-- **Role:** `[e.g. Staff AI Engineer / CTO]`
-- **Company stage:** `[e.g. Seed / Series A, headcount]`
-- **Monthly LLM spend:** `[$ amount / providers]`
-- **Direct quotes (3+ verbatim):**
-  1. `"[QUOTE 1]"`
-  2. `"[QUOTE 2]"`
-  3. `"[QUOTE 3]"`
-- **Most surprising insight:** `[PENDING]`
-- **Product change made or queued from this call:** `[PENDING]`
+- **Date:** 2026-12-20
+- **Initials / Name:** Komal
+- **Segment / Spend:** Free-tier user (no paid LLM API spend)
+- **Tools / Usage:** ChatGPT (OpenAI), used almost daily; hits usage limits very quickly.
+- **Cost estimation pain:** Free-tier user — currently unfamiliar with API cost estimation.
+- **Feedback on PromptBill (`https://promptbill-one.vercel.app`):** Opened the link; liked the cost-saving waterfall breakdown and found it useful.
+- **Shareable report for a paid project:** No (does not currently have a paid project).
+- **Channel / Verbatim quotes / Additional friction:** Not recorded.
 
-## Conversation 2 — [PENDING REAL INTERVIEW]
+## Conversation 2 — Nakul
 
-- **Date:** `[YYYY-MM-DD]`
-- **Initials:** `[e.g. R.S.]`
-- **Role:** `[e.g. Head of Platform]`
-- **Company stage:** `[e.g. Series A B2B SaaS]`
-- **Monthly LLM spend:** `[$ amount / providers]`
-- **Direct quotes (3+ verbatim):**
-  1. `"[QUOTE 1]"`
-  2. `"[QUOTE 2]"`
-  3. `"[QUOTE 3]"`
-- **Most surprising insight:** `[PENDING]`
-- **Product change made or queued from this call:** `[PENDING]`
+- **Date:** 2026-12-20
+- **Initials / Name:** Nakul
+- **Segment / Spend:** Free-tier user (no paid LLM API spend)
+- **Tools / Usage:** Gemini (free-tier usage context).
+- **Cost estimation pain:** Similar to Komal — unfamiliar with paid API cost estimation.
+- **Feedback on PromptBill:** Liked the Email & Shareable Report flow and found it useful.
+- **Shareable report for a paid project:** No (similar to Komal; no current paid project).
+- **Channel / Verbatim quotes / Additional friction:** Not recorded.
 
-## Conversation 3 — [PENDING REAL INTERVIEW]
+## Conversation 3 — Tejswini
 
-- **Date:** `[YYYY-MM-DD]`
-- **Initials:** `[e.g. M.P.]`
-- **Role:** `[e.g. Technical Founder]`
-- **Company stage:** `[e.g. Bootstrapped / Pre-seed]`
-- **Monthly LLM spend:** `[$ amount / providers]`
-- **Direct quotes (3+ verbatim):**
-  1. `"[QUOTE 1]"`
-  2. `"[QUOTE 2]"`
-  3. `"[QUOTE 3]"`
-- **Most surprising insight:** `[PENDING]`
-- **Product change made or queued from this call:** `[PENDING]`
+- **Date:** 2026-12-20
+- **Initials / Name:** Tejswini
+- **Segment / Spend:** Free-tier user (no confirmed paid budget recorded)
+- **Tools / Usage:** Gemini (free-tier usage context).
+- **Cost estimation pain:** Unfamiliar with paid API cost estimation.
+- **Feedback on PromptBill:** Also liked the shareable report feature.
+- **Shareable report for a paid project:** Yes — mentioned having a project, though it is a team project (team-level context applies; no confirmed paid budget recorded).
+- **Channel / Verbatim quotes / Additional friction:** Not recorded.
+
+## Cross-Interview Synthesis & Honest Takeaway
+
+- **What resonated:**
+  - Sequential cost-saving waterfall breakdown (specifically highlighted by `1/3`: Komal).
+  - Email & Shareable Report flow (specifically highlighted by `2/3`: Nakul and Tejswini).
+- **Honest limitation & next step:** Because all 3 interviewees are free-tier users (mostly hitting usage limits rather than managing paid API bills), validating real willingness-to-pay requires follow-up interviews with paid API developers or engineering leads managing monthly LLM invoices.
 
 ---
 
-## Secondary Community Research (Not counted toward the 3 live interviews)
+## Secondary Community Research (Not counted toward the 3 interviews above)
 
 ### Thread 1 — `r/developersIndia` (LLM Cost-Management Discussion)
 

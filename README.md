@@ -131,7 +131,7 @@ npm run build      # Next.js 16.5.3 production build (Turbopack + cacheComponent
 | [BUILD_LOG.md](BUILD_LOG.md) | 6-day window log (`2026-12-16`–`2026-12-21`) grounded in real `git log` | Honest to actual dates/commits |
 | [PRICING_SOURCES.md](PRICING_SOURCES.md) | 18-model catalog & `2026-12-20` read-only HTTP audit | `0` verified, `4` mismatches, `14` unverified (`models.ts` unchanged) |
 | [MODEL_TIERS.md](MODEL_TIERS.md) | Exact `1/2/3` quality matrix with explicit source/heuristic column | Heuristic priors; external leaderboards not fetched |
-| [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) | 3 blank live-interview templates + real `r/developersIndia` secondary research | 3 live interviews still pending |
+| [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) | 3 peer interviews (free-tier AI users, `2026-12-20`) + real `r/developersIndia` secondary research | Completed (paid-API buyer WTP follow-up still ahead) |
 | [AGENTS.md](AGENTS.md) | Auto-maintained Next.js 16 agent rules block | Keep committed |
 
 ## Known Limitations & Honest Caveats
@@ -142,7 +142,7 @@ npm run build      # Next.js 16.5.3 production build (Turbopack + cacheComponent
 - **In-memory limits & quota counters:** Both `src/lib/rateLimit.ts` and `POST /api/intake` daily usage live in process memory (single Node instance). Swap to Redis / Upstash before multi-instance production scaling.
 - **Live external services untested locally:** Gemini/OpenAI intake, Supabase persistence, and Resend email have not yet been exercised against live `.env.local` credentials in this workspace.
 - **Manual sub-threshold selection edge case (v1):** Selecting `Ministral 8B` (score `1`, `$15.00`) on a `good_enough` summarisation line (`59,997` req/mo, `2,200` in / `300` out) keeps `Ministral 8B` in `costEngine.ts` while `topOptions` filters to score `>= 2`, omitting its `Recommended` badge from the Top 3 table.
-- **Live interviews pending:** The 3 live customer interviews in [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) are still pending.
+- **Interview segment limitation:** All 3 interviews in [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) (`Komal`, `Nakul`, `Tejswini`) are free-tier AI users rather than paid API buyers; follow-up interviews with teams paying monthly LLM invoices are still needed to validate WTP.
 
 ## Screenshots
 
