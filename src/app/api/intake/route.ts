@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
 import { parsePlainEnglishFallback } from "../../../lib/intakeFallback";
 import { MODELS } from "../../../lib/models";
+import { checkIpRateLimit, getClientIp } from "../../../lib/rateLimit";
 import { ValidatedWorkloadLine, validateIntakePayload } from "../../../lib/schema";
 
 const MAX_INPUT_CHARS = 2000;
 const ESTIMATED_USD_PER_CALL = 0.005;
+const INTAKE_RATE_LIMIT = 10;
+const INTAKE_WINDOW_MS = 60_000;
+const MAX_DAILY_USD_CAP = 5.0;
 
 interface DailyUsageState {
   date: string;
@@ -162,6 +166,20 @@ async function callOpenAI(text: string, apiKey: string): Promise<string> {
 }
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const limit = checkIpRateLimit(ip, "intake", INTAKE_RATE_LIMIT, INTAKE_WINDOW_MS);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: "Too many intake requests from this IP. Please try again shortly." },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": String(limit.retryAfterSec),
+        },
+      }
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -190,7 +208,10 @@ export async function POST(request: Request) {
 
   const text = rawText.trim();
   const maxCalls = Math.floor(parsePositiveNumber(process.env.DAILY_INTAKE_CALL_CAP, 50));
-  const maxUsd = parsePositiveNumber(process.env.DAILY_INTAKE_USD_CAP, 0.5);
+  const maxUsd = Math.min(
+    MAX_DAILY_USD_CAP,
+    parsePositiveNumber(process.env.DAILY_INTAKE_USD_CAP, 0.5)
+  );
   const usage = getDailyUsageState();
 
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
