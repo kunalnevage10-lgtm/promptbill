@@ -35,3 +35,24 @@
 - Verified locally on `http://localhost:3000`: fallback mode parsed both preset lines (`80,000` and `60,000` req/mo; `$1,040` current spend → `$31.12` optimized → `$24.89` with Meterline, saving `$1,015/mo`).
 - Live Gemini/OpenAI intake calls are not tested yet because `.env.local` has no API key configured; only local fallback mode was exercised.
 - Real community pain-point discovery started on `r/developersIndia` (reply posted on cost-comparison thread); source links to be logged in `CUSTOMER_CONVERSATIONS.md` on Day 3.
+
+## Day 3 — 2026-12-20 (Charts, Model Matrix, Polish & Discovery Log)
+
+### Built
+- Added `src/components/OptimizationCharts.tsx` using Recharts (`recharts` already installed):
+  - Monthly Cost Savings Waterfall chart (`Current → Downgrade → Routing → Caching → Batch → Optimized → Meterline → Final Bill`) with hover tooltips and step delta table.
+  - Per-line spend comparison bar chart (`Current` vs `Optimized (API)` vs `Meterline −20%`).
+  - Inline explanation callout when `repeatedPrefixShare > 0` and the recommended model has `cacheReadPer1M: null`.
+  - Top 3 Eligible Models comparison matrix per workload with base monthly cost, quality tier, cache/batch support, trade-off notes, and official `pricingUrl` links.
+  - **Copy Markdown Summary** button for sharing optimization reports.
+- Updated `src/components/PromptBillApp.tsx` to render `<OptimizationCharts />` and refreshed the footer note to reflect current features and snapshot caveats.
+- Added `CUSTOMER_CONVERSATIONS.md` documenting real `r/developersIndia` pain points (savings-comparison gap from `Consistent-Dentist46`, student budget constraints from OP, and India payment friction from `ImplementCreative106`; outreach reply posted under `Forward-Party9754`).
+
+### Polish & Edge Case Logged
+- Added `formatDeltaUsd()` in `src/components/OptimizationCharts.tsx` so zero-dollar steps display `$0.00` instead of `−$0.00`.
+- **Known v1 edge case observed during browser testing:** On Line 2 (`59,997` req/mo, `2,200` in / `300` out, `summarisation`, `good_enough`), manually selecting `Ministral 8B` (`qualityScore: 1`, base cost `$15.00`) causes `costEngine.ts` to keep `Ministral 8B` because the cheapest eligible score-2 model (`Gemini 2.0 Flash-Lite`) costs `$15.30`. The Top 3 eligible table filters by `qualityScore >= 2`, so `Ministral 8B` is omitted and no `Recommended` badge appears in that table.
+
+### Still Pending Before Submission
+- Paste the exact `r/developersIndia` post and comment URL into `CUSTOMER_CONVERSATIONS.md` (and note any follow-up reply if received).
+- Verify the 18 model rates in `PRICING_SOURCES.md` against the 6 official provider pages and update `src/lib/models.ts` if any rate changed.
+- Live Gemini/OpenAI `/api/intake` call remains untested while `.env.local` has no API key configured.

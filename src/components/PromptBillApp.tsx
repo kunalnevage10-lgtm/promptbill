@@ -19,7 +19,7 @@ import { z } from "zod";
 import { OptimizationReport, optimizeWorkload } from "../lib/costEngine";
 import { MODELS, ModelSpec, QualityRequirement, TaskType } from "../lib/models";
 import { ValidatedWorkloadLine, workloadLineSchema } from "../lib/schema";
-
+import OptimizationCharts from "./OptimizationCharts";
 const STORAGE_KEY = "promptbill_workload_lines_v1";
 
 const storedLinesSchema = z.array(workloadLineSchema).max(20);
@@ -1038,9 +1038,10 @@ export default function PromptBillApp() {
           )}
         </section>
 
+        {report && <OptimizationCharts report={report} lines={lines} />}
         <footer className="border-t border-slate-200 pt-4 text-[11px] text-slate-500">
-          Pricing snapshot mirrors <code>src/lib/models.ts</code> (audit live provider pages in <code>PRICING_SOURCES.md</code> before final submission). Detailed waterfall charts and model comparison matrix coming next.
-        </footer>
+  Pricing snapshot mirrors <code>src/lib/models.ts</code> (verify live provider pages in <code>PRICING_SOURCES.md</code> before budget decisions). Quality tiers are heuristic estimates documented in <code>MODEL_TIERS.md</code>.
+</footer>
       </main>
     </div>
   );
