@@ -64,13 +64,14 @@ Strictly grounded in actual `git log` history across the 6-day assignment window
 **Stuck on:**
 - Logged v1 edge case: manually selecting `Ministral 8B` (score `1`) on a `good_enough` summarisation line causes `costEngine.ts` to keep it while `topOptions` filters by score `>= 2`.
 - 14 provider pricing rows still require manual console/JS verification; no live Supabase/Resend/Gemini `.env.local` keys configured in this workspace yet.
+- Deployed live on Vercel (`https://promptbill-one.vercel.app`, sample report `/r/fKkeIVJ510QC`), captured 3 screenshots under `public/screenshots/`, and added the silent MP4 walkthrough at `public/demo/promptbill-demo.mp4` (`586ea1a`, `2026-12-20`).
 **Tomorrow:**
-- Deploy to Vercel with env vars, record demo video, capture screenshots under `public/screenshots/`, complete 3 real user interviews, and decide whether to refresh `src/lib/models.ts`.
+- Complete 3 real user interviews, review `RETRO.md` Q5 ratings, and decide whether to refresh `src/lib/models.ts`.
 
 ## Day 6
 2026-12-21
 **Hours worked:** 0
-**Shipped today:** Pending (future date relative to 2026-12-20; reserved for final deploy, demo video, screenshots, live interviews, and submission polish).
+**Shipped today:** Pending (future date relative to 2026-12-20; live deploy at `https://promptbill-one.vercel.app`, `/r/fKkeIVJ510QC`, `public/screenshots/`, and `public/demo/promptbill-demo.mp4` already shipped in `586ea1a` — reserved for 3 live interviews and final submission polish).
 **Learned:** N/A
 **Stuck on:** N/A
 **Tomorrow:** Submission deadline.

@@ -8,8 +8,8 @@
 
 PromptBill is a deterministic LLM API cost optimizer built for engineering leads, platform teams, and founders managing multi-model inference spend. It turns plain-English workload descriptions or structured edits into a sequential cost waterfall (model downgrade, smart routing, prompt caching, 24h batch pricing, and Meterline's 20% committed-capacity discount) with apples-to-apples comparisons across 18 models and 6 providers. Users can also save PII-stripped shareable reports (`/r/[id]`) with dynamic Open Graph preview images.
 
-- **Live Deployed URL:** Pending Vercel deployment
-- **Demo Video:** [Watch Demo Video](public/demo/promptbill-demo.mp4)
+- **Live Deployed URL:** [https://promptbill-one.vercel.app](https://promptbill-one.vercel.app) · Sample Report: [https://promptbill-one.vercel.app/r/fKkeIVJ510QC](https://promptbill-one.vercel.app/r/fKkeIVJ510QC)
+- **Demo Video:** [Watch Demo Video](public/demo/promptbill-demo.mp4) · Direct stream: [https://promptbill-one.vercel.app/demo/promptbill-demo.mp4](https://promptbill-one.vercel.app/demo/promptbill-demo.mp4)
 
 ## Problem & Approach
 
@@ -142,4 +142,15 @@ npm run build      # Next.js 16.5.3 production build (Turbopack + cacheComponent
 - **In-memory limits & quota counters:** Both `src/lib/rateLimit.ts` and `POST /api/intake` daily usage live in process memory (single Node instance). Swap to Redis / Upstash before multi-instance production scaling.
 - **Live external services untested locally:** Gemini/OpenAI intake, Supabase persistence, and Resend email have not yet been exercised against live `.env.local` credentials in this workspace.
 - **Manual sub-threshold selection edge case (v1):** Selecting `Ministral 8B` (score `1`, `$15.00`) on a `good_enough` summarisation line (`59,997` req/mo, `2,200` in / `300` out) keeps `Ministral 8B` in `costEngine.ts` while `topOptions` filters to score `>= 2`, omitting its `Recommended` badge from the Top 3 table.
-- **Live interviews & media pending:** 3 live customer interviews, Vercel deployment URL, YouTube demo link, and screenshots under `public/screenshots/` are not yet added.
+- **Live interviews pending:** The 3 live customer interviews in [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) are still pending.
+
+## Screenshots
+
+### Estimator (`https://promptbill-one.vercel.app`)
+![PromptBill Estimator](public/screenshots/01-estimator.png)
+
+### Shareable Report (`https://promptbill-one.vercel.app/r/fKkeIVJ510QC`)
+![Shareable Report](public/screenshots/02-shareable-report.png)
+
+### Open Graph Preview Card (`https://promptbill-one.vercel.app/r/fKkeIVJ510QC/opengraph-image`)
+![Open Graph Preview Card](public/screenshots/03-og-image.png)
