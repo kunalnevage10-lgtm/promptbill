@@ -35,10 +35,8 @@ One concrete coding mistake I caught while reviewing generated code was the doub
 
 ## Q5: Self-rating (1–10) across five dimensions
 
-- **Discipline: 8/10** — Kept every commit honest to real dates, refused to fabricate live prices or user interviews, and ran `lint`, `typecheck`, `test`, and `build` before every commit, though I still need to finish the 3 live interviews and deploy/record the demo.
+- **Discipline: 8/10** — Kept every commit honest to real dates, refused to fabricate live prices or user interviews, and ran `lint`, `typecheck`, `test`, and `build` before every commit, and deployed live to Vercel with screenshots, demo video, and 3 free-tier peer interviews logged—though follow-up interviews with paid API buyers remain ahead.
 - **Code quality: 8/10** — Clean separation between deterministic waterfall math, Zod validation, native `fetch` adapters, and PII-stripped server rendering with zero unnecessary SDKs, though `src/lib/models.ts` still awaits a catalog refresh and `OptimizationCharts.tsx` has the logged `Ministral 8B` manual-selection edge case.
 - **Design sense: 7/10** — Clear slate/indigo hierarchy, amber `Inferred` badges, accessible labels, and responsive waterfall/comparison charts, though real user testing with finance stakeholders and desktop/mobile polish passes remain ahead.
 - **Problem-solving: 8/10** — Debugged Next.js 16 `cacheComponents`, ESLint 10 / `vitest@5` peer conflicts, regex extraction failures, and `deltaLabel` cleanly by reading primary framework docs and diffs rather than guessing.
-- **Product thinking: 7/10** — Anchoring the whole app on anti-double-counting waterfall math, `Caching: $0.00` explanations, honest `< $50/mo` price-drop mode, and PII-stripped `/r/[id]` share cards addresses the real comparison gap seen on `r/developersIndia`, though converting those insights into 3 live calls is still pending.
-
-`[AUTHOR: adjust ratings and sentences above if you disagree before final submission.]`
+- **Product thinking: 7/10** — Anchoring the whole app on anti-double-counting waterfall math, `Caching: $0.00` explanations, honest `< $50/mo` price-drop mode, and PII-stripped `/r/[id]` share cards addresses the real comparison gap seen on `r/developersIndia`, though the 3 completed interviews were with free-tier peer users, so validating paid-buyer willingness-to-pay remains ahead.
