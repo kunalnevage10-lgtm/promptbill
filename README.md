@@ -9,7 +9,7 @@
 PromptBill is a deterministic LLM API cost optimizer built for engineering leads, platform teams, and founders managing multi-model inference spend. It turns plain-English workload descriptions or structured edits into a sequential cost waterfall (model downgrade, smart routing, prompt caching, 24h batch pricing, and Meterline's 20% committed-capacity discount) with apples-to-apples comparisons across 18 models and 6 providers. Users can also save PII-stripped shareable reports (`/r/[id]`) with dynamic Open Graph preview images.
 
 - **Live Deployed URL:** Pending Vercel deployment
-- **Demo Video:** Pending YouTube unlisted link
+- **Demo Video:** [Watch Demo Video](public/demo/promptbill-demo.mp4)
 
 ## Problem & Approach
 
